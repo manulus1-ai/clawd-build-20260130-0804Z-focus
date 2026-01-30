@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Focus Grove — tiny habits, visible progress</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip" href="#app">Skip to app</a>
+
+  <header class="top">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">◎</div>
+      <div>
+        <h1>Focus Grove</h1>
+        <p class="sub">Tiny habits. Calm momentum. Offline-first.</p>
+      </div>
+    </div>
+
+    <div class="today" role="group" aria-label="Today">
+      <div class="today__date" id="todayLabel">Today</div>
+      <div class="today__stats" id="todayStats" aria-live="polite"></div>
+    </div>
+  </header>
+
+  <main id="app" class="app">
+    <section class="panel" aria-labelledby="habitsTitle">
+      <div class="panel__head">
+        <h2 id="habitsTitle">Habits</h2>
+        <button class="btn" id="addBtn" type="button">Add habit</button>
+      </div>
+
+      <form class="add" id="addForm" hidden>
+        <label class="field">
+          <span class="field__label">Name</span>
+          <input id="nameInput" type="text" maxlength="40" placeholder="e.g., 10 min reading" autocomplete="off" />
+        </label>
+
+        <div class="row">
+          <label class="field">
+            <span class="field__label">Goal</span>
+            <select id="goalSelect">
+              <option value="daily" selected>Daily</option>
+              <option value="weekday">Weekdays</option>
+              <option value="weekly">Weekly</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span class="field__label">Color</span>
+            <input id="colorInput" type="color" value="#7c5cff" />
+          </label>
+        </div>
+
+        <div class="add__actions">
+          <button class="btn btn--primary" type="submit">Create</button>
+          <button class="btn btn--ghost" id="cancelAdd" type="button">Cancel</button>
+        </div>
+      </form>
+
+      <div id="empty" class="empty" hidden>
+        <p><strong>No habits yet.</strong> Add one to start growing your grove.</p>
+      </div>
+
+      <ul id="habitList" class="habits" aria-label="Habit list"></ul>
+    </section>
+
+    <section class="panel" aria-labelledby="insightsTitle">
+      <div class="panel__head">
+        <h2 id="insightsTitle">Insights</h2>
+        <div class="head-actions">
+          <button class="btn btn--ghost" id="exportBtn" type="button">Export</button>
+          <label class="btn btn--ghost filebtn">
+            Import
+            <input id="importInput" type="file" accept="application/json" hidden />
+          </label>
+        </div>
+      </div>
+
+      <div class="insights" id="insights">
+        <div class="metric">
+          <div class="metric__label">This week</div>
+          <div class="metric__value" id="weekValue">—</div>
+          <div class="metric__hint" id="weekHint">Checks across all habits.</div>
+        </div>
+        <div class="metric">
+          <div class="metric__label">Best streak</div>
+          <div class="metric__value" id="streakValue">—</div>
+          <div class="metric__hint" id="streakHint">Longest consecutive days (daily + weekdays).</div>
+        </div>
+      </div>
+
+      <div class="micro" id="microcopy" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Data stays in your browser (localStorage). No accounts, no ads.</p>
+    <p class="small">Tips: click a habit’s name to rename • click heat squares to backfill • press <kbd>N</kbd> to add.</p>
+  </footer>
+
+  <dialog id="confirmDialog">
+    <form method="dialog" class="dialog">
+      <h3 id="confirmTitle">Delete habit?</h3>
+      <p id="confirmText">This removes the habit and all its history. This can’t be undone.</p>
+      <div class="dialog__actions">
+        <button class="btn btn--ghost" value="cancel">Cancel</button>
+        <button class="btn btn--danger" value="delete">Delete</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
